@@ -9,15 +9,18 @@ ref = [
     "bbbbbbbbbbbbbbbb", 
     "b             bb",
     "bbbbbb bbbb bbbb",
-    "bbbbb  bbbb  bb",
-    "      bbbbbb  b",
+    "bbbbb  bbbbb  bb",
+    "b      bbbbbb  b",
     "b  bbbbbb    bbb",
     "b        bbb  bb",
     "bbbbbbb     bbbb",
-    "bbbbbbbbbbb    x"
+    "bbbbbbbbbbb    x",
+    "bbbbbbbbbbbbbbbb"
 ]
 obstactles = []
+# finish = turtle.Turtle()
 def maze():
+    global finish
     for i in range(len(ref)):
         for c in range(len(ref[i])):
             character=ref[i][c]
@@ -42,14 +45,59 @@ player.shape("turtle")
 player.color("blue")
 player.up()
 player.goto(-264,264)
+
 def Up():
     newx = player.xcor()
     newy = player.ycor()+24
-    player.goto(newx,newy)
+    if hitting(newx,newy):
+        player.goto(newx,newy)
+        Finish()
+
+def Down():
+    newx = player.xcor()
+    newy = player.ycor()-24
+    if hitting(newx,newy):
+        player.goto(newx,newy)
+        Finish()
+
+def Left():
+    newx = player.xcor()-24 
+    newy = player.ycor()
+    if hitting(newx,newy):
+        player.goto(newx,newy)
+        Finish()
+
+def Right():
+    newx = player.xcor()+24
+    newy = player.ycor()
+    if hitting(newx,newy):
+        player.goto(newx,newy)
+        Finish()
 
 
 sc.listen()
 sc.onkey(Up,"w")
+sc.listen()
+sc.onkey(Down,"s")
+sc.listen()
+sc.onkey(Left,"a")
+sc.listen()
+sc.onkey(Right,"d")
+
+def hitting(x,y):
+    for i in obstactles:
+        if i.xcor()==x and i.ycor()==y:
+            return False
+    return True
+
+def Finish():
+    if player.distance(finish)<12:
+        sc.bye()
+        print("YOU HAVE COMPLETED THE GAME! CONGRATS!")
+
+
+    
+
 maze()
 turtle.done()
 
